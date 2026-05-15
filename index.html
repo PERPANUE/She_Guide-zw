@@ -1,0 +1,451 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SheGuide 🌸 - Women's Support & Empowerment</title>
+<style>
+:root {
+    --bg: #0f0f1a;
+    --card: rgba(255,255,255,0.06);
+    --card-border: rgba(255,255,255,0.08);
+    --text: #f5f5f7;
+    --muted: #b8b8c7;
+    --purple: #a855f7;
+    --pink: #ff4fd8;
+    --blue: #4da3ff;
+    --green: #2ed573;
+    --gold: #ffd166;
+    --peach: #ff6b6b;
+    --glow: 0 0 25px rgba(168,85,247,0.3);
+}
+
+* { margin:0; padding:0; box-sizing:border-box; font-family: 'Segoe UI', sans-serif; }
+
+body {
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+    overflow-x: hidden;
+}
+
+/* ANIMATED BACKGROUND */
+.bg-orbs { position: fixed; width:100%; height:100%; z-index:-1; overflow:hidden; }
+.orb {
+    position: absolute; border-radius: 50%; filter: blur(100px);
+    animation: floatOrb 15s infinite alternate ease-in-out;
+}
+.orb1 { width: 350px; height: 350px; background: var(--purple); top: -100px; left: -100px; opacity: 0.4; }
+.orb2 { width: 300px; height: 300px; background: var(--pink); bottom: -100px; right: -100px; opacity: 0.3; animation-delay: -5s; }
+.orb3 { width: 200px; height: 200px; background: var(--blue); top: 50%; left: 50%; opacity: 0.2; animation-delay: -10s; }
+
+@keyframes floatOrb {
+    from { transform: translate(0, 0) scale(1); }
+    to { transform: translate(60px, -80px) scale(1.3); }
+}
+
+.container { max-width: 1000px; margin: auto; padding: 20px; }
+
+/* HERO SECTION */
+.hero {
+    text-align: center;
+    padding: 50px 20px 30px;
+    position: relative;
+}
+
+.hero-logo {
+    font-size: 5em;
+    animation: gentleBounce 3s infinite;
+    display: inline-block;
+    filter: drop-shadow(0 0 30px rgba(168,85,247,0.5));
+}
+
+@keyframes gentleBounce {
+    0%,100% { transform: translateY(0); }
+    50% { transform: translateY(-20px); }
+}
+
+.hero h1 {
+    font-size: 3em;
+    font-weight: 800;
+    background: linear-gradient(90deg, var(--purple), var(--pink), var(--blue), var(--green));
+    background-size: 300% 300%;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    animation: gradientShift 5s ease infinite;
+    margin: 15px 0;
+}
+
+@keyframes gradientShift {
+    0%,100% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+}
+
+.hero-tagline {
+    font-size: 1.3em;
+    color: var(--muted);
+    max-width: 600px;
+    margin: 0 auto 20px;
+    line-height: 1.6;
+}
+
+.hero-badges {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-top: 20px;
+}
+
+.badge {
+    padding: 8px 18px;
+    border-radius: 20px;
+    font-size: 0.85em;
+    font-weight: 600;
+    border: 1px solid;
+}
+
+.badge-safe { background: rgba(46,213,115,0.1); border-color: var(--green); color: var(--green); }
+.badge-free { background: rgba(255,209,102,0.1); border-color: var(--gold); color: var(--gold); }
+.badge-private { background: rgba(168,85,247,0.1); border-color: var(--purple); color: var(--purple); }
+
+/* MOTIVATIONAL QUOTES */
+.quotes-section {
+    margin: 30px 0;
+    text-align: center;
+}
+
+.quotes-title {
+    font-size: 1.3em;
+    color: var(--muted);
+    margin-bottom: 20px;
+}
+
+.quote-bubbles {
+    display: flex;
+    gap: 15px;
+    justify-content: center;
+    flex-wrap: wrap;
+    margin-bottom: 30px;
+}
+
+.quote-bubble {
+    background: var(--card);
+    border: 1px solid var(--card-border);
+    border-radius: 20px;
+    padding: 20px;
+    max-width: 300px;
+    text-align: center;
+    animation: floatBubble 4s ease-in-out infinite;
+    backdrop-filter: blur(10px);
+    transition: 0.3s;
+}
+
+.quote-bubble:hover {
+    transform: translateY(-8px) !important;
+    box-shadow: var(--glow);
+    border-color: var(--purple);
+}
+
+.quote-bubble:nth-child(1) { animation-delay: 0s; }
+.quote-bubble:nth-child(2) { animation-delay: 0.5s; }
+.quote-bubble:nth-child(3) { animation-delay: 1s; }
+
+@keyframes floatBubble {
+    0%,100% { transform: translateY(0); }
+    50% { transform: translateY(-10px); }
+}
+
+.quote-text {
+    font-size: 1em;
+    line-height: 1.6;
+    color: var(--text);
+    font-style: italic;
+    margin-bottom: 10px;
+}
+
+.quote-author {
+    font-size: 0.85em;
+    color: var(--purple);
+    font-weight: 600;
+}
+
+.quote-icon {
+    font-size: 2em;
+    margin-bottom: 10px;
+}
+
+/* FEATURE CARDS */
+.section-title {
+    text-align: center;
+    margin: 40px 0 25px;
+    font-size: 1.6em;
+    font-weight: 700;
+    background: linear-gradient(90deg, var(--purple), var(--pink));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+.features-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 18px;
+    margin: 25px 0;
+    
+    <a href="first-period.html" class="feature-card">
+    <span class="feature-icon">🌸</span>
+    <div class="feature-name">First Period Guide</div>
+    <div class="feature-desc">Everything you need to know about your first period — what to do, myths, and motivation</div>
+</a>
+}
+
+.feature-card {
+    background: var(--card);
+    border: 1px solid var(--card-border);
+    border-radius: 22px;
+    padding: 30px 20px;
+    text-align: center;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    backdrop-filter: blur(10px);
+    text-decoration: none;
+    color: var(--text);
+    position: relative;
+    overflow: hidden;
+}
+
+.feature-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0;
+    width: 100%; height: 4px;
+    background: linear-gradient(90deg, var(--purple), var(--pink));
+    transform: scaleX(0);
+    transition: transform 0.3s ease;
+}
+
+.feature-card:hover::before { transform: scaleX(1); }
+
+.feature-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 20px 40px rgba(168,85,247,0.2);
+    border-color: var(--purple);
+}
+
+.feature-icon {
+    font-size: 3.5em;
+    margin-bottom: 15px;
+    display: block;
+    transition: transform 0.3s ease;
+}
+
+.feature-card:hover .feature-icon {
+    transform: scale(1.2) rotate(5deg);
+}
+
+.feature-name {
+    font-size: 1.2em;
+    font-weight: 700;
+    margin-bottom: 8px;
+}
+
+.feature-desc {
+    font-size: 0.85em;
+    color: var(--muted);
+    line-height: 1.5;
+}
+
+/* SAFETY NOTICE */
+.safety-notice {
+    background: rgba(255,107,107,0.1);
+    border: 1px solid var(--peach);
+    border-radius: 20px;
+    padding: 20px;
+    text-align: center;
+    margin: 30px 0;
+}
+
+.safety-notice h3 {
+    color: var(--peach);
+    margin-bottom: 8px;
+}
+
+.safety-notice p {
+    color: var(--muted);
+    font-size: 0.9em;
+}
+
+/* FOOTER */
+.footer {
+    text-align: center;
+    padding: 30px;
+    color: var(--muted);
+    font-size: 0.85em;
+}
+
+.footer-links {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    flex-wrap: wrap;
+    margin: 15px 0;
+}
+
+.footer-links a {
+    color: var(--purple);
+    text-decoration: none;
+    transition: 0.3s;
+}
+
+.footer-links a:hover { color: var(--pink); }
+
+/* RESPONSIVE */
+@media (max-width: 768px) {
+    .hero h1 { font-size: 2em; }
+    .hero-logo { font-size: 3.5em; }
+    .features-grid { grid-template-columns: repeat(2, 1fr); }
+    .quote-bubbles { flex-direction: column; align-items: center; }
+}
+
+@media (max-width: 500px) {
+    .features-grid { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+<body>
+
+<!-- Animated Background -->
+<div class="bg-orbs">
+    <div class="orb orb1"></div>
+    <div class="orb orb2"></div>
+    <div class="orb orb3"></div>
+</div>
+
+<div class="container">
+
+    <!-- HERO -->
+    <div class="hero">
+        <div class="hero-logo">🌸</div>
+        <h1>SheGuide</h1>
+        <p class="hero-tagline">
+            Your safe space for health guidance, legal support, mentorship, and community. 
+            Built by women, for women.
+        </p>
+        <div class="hero-badges">
+            <span class="badge badge-safe">🔒 100% Private</span>
+            <span class="badge badge-free">💰 Always Free</span>
+            <span class="badge badge-private">🛡️ Anonymous Option</span>
+        </div>
+    </div>
+
+    <!-- MOTIVATIONAL QUOTES -->
+    <div class="quotes-section">
+        <p class="quotes-title">✨ Words to lift you up today</p>
+        <div class="quote-bubbles">
+            <div class="quote-bubble">
+                <div class="quote-icon">💪</div>
+                <p class="quote-text">"The question isn't who's going to let me; it's who's going to stop me."</p>
+                <p class="quote-author">— Ayn Rand</p>
+            </div>
+            <div class="quote-bubble">
+                <div class="quote-icon">🌟</div>
+                <p class="quote-text">"I am not free while any woman is unfree, even when her shackles are very different from my own."</p>
+                <p class="quote-author">— Audre Lorde</p>
+            </div>
+            <div class="quote-bubble">
+                <div class="quote-icon">🦋</div>
+                <p class="quote-text">"There is no limit to what we, as women, can accomplish."</p>
+                <p class="quote-author">— Michelle Obama</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- FEATURES -->
+    <h2 class="section-title">🌟 What Can We Help You With Today?</h2>
+    <div class="features-grid">
+        <a href="medical.html" class="feature-card">
+            <span class="feature-icon">🏥</span>
+            <div class="feature-name">Medical Guidance</div>
+            <div class="feature-desc">Symptom checker, period tracker, health information & PDF reports</div>
+        </a>
+
+        <a href="legal.html" class="feature-card">
+            <span class="feature-icon">⚖️</span>
+            <div class="feature-name">Legal Support</div>
+            <div class="feature-desc">Know your rights, country-specific laws, legal steps & hotlines</div>
+        </a>
+
+        <a href="emergency.html" class="feature-card">
+            <span class="feature-icon">🆘</span>
+            <div class="feature-name">Emergency Guides</div>
+            <div class="feature-desc">CPR, fire extinguisher, self-defense, first aid & offline access</div>
+        </a>
+
+        <a href="community.html" class="feature-card">
+            <span class="feature-icon">💬</span>
+            <div class="feature-name">Community & Mentorship</div>
+            <div class="feature-desc">Connect with mentors, peer support, career guidance & budget planner</div>
+        </a>
+    </div>
+
+    <!-- SAFETY NOTICE -->
+    <div class="safety-notice">
+        <h3>🛡️ Your Safety Matters</h3>
+        <p>
+            <strong>Quick Exit:</strong> Press <strong>ESC</strong> at any time to instantly leave this site. 
+            Your browsing history is never stored. All features work with anonymous access.
+        </p>
+    </div>
+
+    <!-- FOOTER -->
+    <div class="footer">
+        <p>🌸 SheGuide — Empowering Women Through Knowledge & Community</p>
+        <div class="footer-links">
+            <a href="emergency.html">🆘 Emergency Contacts</a>
+            <a href="#">📧 Contact Us</a>
+            <a href="#">ℹ️ About</a>
+            <a href="#">🔒 Privacy Policy</a>
+        </div>
+        <p style="margin-top:10px;">Built with 💜 for women everywhere • 100% Free • Open Source</p>
+    </div>
+
+</div>
+
+<!-- Quick Exit Script -->
+<script>
+// ESC key for quick exit on EVERY page
+document.addEventListener('keydown', function(e) {
+    if (e.key === 'Escape') {
+        window.location.replace('https://weather.com');
+    }
+});
+
+// Floating quote refresh
+const quotes = [
+    { text: "The most courageous act is still to think for yourself. Aloud.", author: "Coco Chanel", icon: "💭" },
+    { text: "A woman is like a tea bag – you never know how strong she is until she gets in hot water.", author: "Eleanor Roosevelt", icon: "🍵" },
+    { text: "Well-behaved women seldom make history.", author: "Laurel Thatcher Ulrich", icon: "📖" },
+    { text: "Above all, be the heroine of your life, not the victim.", author: "Nora Ephron", icon: "👑" },
+    { text: "Women belong in all places where decisions are being made.", author: "Ruth Bader Ginsburg", icon: "⚖️" },
+    { text: "I raise up my voice—not so I can shout, but so that those without a voice can be heard.", author: "Malala Yousafzai", icon: "📢" },
+    { text: "You don't have to play masculine to be a strong woman.", author: "Mary Elizabeth Winstead", icon: "💪" },
+    { text: "The success of every woman should be the inspiration to another.", author: "Serena Williams", icon: "🎾" }
+];
+
+// Refresh one random quote every 30 seconds
+setInterval(() => {
+    const bubbles = document.querySelectorAll('.quote-bubble');
+    if (bubbles.length > 0) {
+        const randomBubble = bubbles[Math.floor(Math.random() * bubbles.length)];
+        const randomQuote = quotes[Math.floor(Math.random() * quotes.length)];
+        randomBubble.querySelector('.quote-text').textContent = `"${randomQuote.text}"`;
+        randomBubble.querySelector('.quote-author').textContent = `— ${randomQuote.author}`;
+        randomBubble.querySelector('.quote-icon').textContent = randomQuote.icon;
+    }
+}, 30000);
+</script>
+
+</body>
+</html>

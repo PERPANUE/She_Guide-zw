@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SheGuide 💬 - Community & Mentorship</title>
+<style>
+:root {
+    --bg: #0f0f1a;
+    --card: rgba(255,255,255,0.06);
+    --card-border: rgba(255,255,255,0.08);
+    --text: #f5f5f7;
+    --muted: #b8b8c7;
+    --purple: #a855f7;
+    --pink: #ff4fd8;
+    --blue: #4da3ff;
+    --green: #2ed573;
+    --gold: #ffd166;
+    --peach: #ff6b6b;
+    --glow: 0 0 25px rgba(168,85,247,0.3);
+}
+
+* { margin:0; padding:0; box-sizing:border-box; font-family: 'Segoe UI', sans-serif; }
+
+body {
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+    overflow-x: hidden;
+}
+
+body::before, body::after {
+    content:"";
+    position: fixed; width: 300px; height: 300px;
+    filter: blur(100px); z-index: -1;
+    animation: floatBg 12s infinite alternate ease-in-out;
+}
+body::before { background: radial-gradient(circle, var(--purple), transparent 70%); top:5%; left:5%; }
+body::after { background: radial-gradient(circle, var(--pink), transparent 70%); bottom:5%; right:5%; }
+
+@keyframes floatBg {
+    from { transform: translateY(0) scale(1); }
+    to { transform: translateY(-60px) scale(1.2); }
+}
+
+.container { max-width: 1000px; margin: auto; padding: 20px; }
+
+/* HEADER */
+.header { text-align: center; margin-bottom: 25px; }
+.header-icon { font-size: 3.5em; display: inline-block; animation: bounce 2s infinite; }
+@keyframes bounce {
+    0%,100% { transform: translateY(0); }
+    50% { transform: translateY(-12px); }
+}
+h1 {
+    font-size: 2.2em; font-weight: 700;
+    background: linear-gradient(90deg, var(--purple), var(--pink), var(--blue));
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+.subtitle { color: var(--muted); margin-top: 5px; }
+
+/* NAV TABS */
+.nav-tabs {
+    display: flex; gap: 8px; margin-bottom: 25px; flex-wrap: wrap;
+    background: var(--card); padding: 8px; border-radius: 20px;
+    border: 1px solid var(--card-border);
+}
+.nav-tab {
+    padding: 10px 20px; border: none; border-radius: 16px;
+    cursor: pointer; font-weight: 600; font-size: 0.9em;
+    background: transparent; color: var(--muted); transition: 0.3s;
+    white-space: nowrap;
+}
+.nav-tab:hover { color: var(--text); background: rgba(255,255,255,0.05); }
+.nav-tab.active {
+    background: linear-gradient(135deg, var(--purple), var(--pink));
+    color: white; box-shadow: var(--glow);
+}
+
+/* SECTIONS */
+.section { display: none; }
+.section.active { display: block; }
+
+/* COMMUNITY CARDS */
+.post-card {
+    background: var(--card); border: 1px solid var(--card-border);
+    border-radius: 18px; padding: 20px; margin-bottom: 15px;
+    transition: 0.3s; animation: fadeIn 0.4s ease;
+}
+.post-card:hover { border-color: var(--purple); box-shadow: var(--glow); }
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(15px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.post-header {
+    display: flex; align-items: center; gap: 12px; margin-bottom: 12px;
+}
+.post-avatar {
+    width: 45px; height: 45px; border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.5em; font-weight: 700;
+}
+.post-user { font-weight: 700; color: var(--text); }
+.post-badge {
+    font-size: 0.7em; padding: 3px 10px; border-radius: 10px;
+    font-weight: 600;
+}
+.badge-mentor { background: rgba(168,85,247,0.2); color: var(--purple); }
+.badge-new { background: rgba(46,213,115,0.2); color: var(--green); }
+.badge-anonymous { background: rgba(255,107,107,0.2); color: var(--peach); }
+
+.post-content { color: var(--text); line-height: 1.6; margin-bottom: 12px; }
+.post-tags { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 12px; }
+.post-tag {
+    background: rgba(168,85,247,0.1); color: var(--purple);
+    padding: 4px 12px; border-radius: 12px; font-size: 0.8em;
+}
+.post-actions {
+    display: flex; gap: 20px; color: var(--muted); font-size: 0.9em;
+}
+.post-action { cursor: pointer; transition: 0.3s; display: flex; align-items: center; gap: 5px; }
+.post-action:hover { color: var(--purple); }
+
+/* MENTOR CARD */
+.mentor-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 18px;
+    margin: 20px 0;
+}
+.mentor-card {
+    background: var(--card); border: 1px solid var(--card-border);
+    border-radius: 20px; padding: 25px; text-align: center;
+    transition: 0.3s; cursor: pointer;
+}
+.mentor-card:hover { transform: translateY(-5px); border-color: var(--purple); box-shadow: var(--glow); }
+.mentor-avatar {
+    width: 80px; height: 80px; border-radius: 50%; margin: 0 auto 15px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 2.5em; background: rgba(168,85,247,0.15);
+}
+.mentor-name { font-size: 1.2em; font-weight: 700; color: var(--text); }
+.mentor-role { color: var(--purple); font-size: 0.9em; margin: 5px 0; }
+.mentor-bio { color: var(--muted); font-size: 0.85em; margin: 10px 0; line-height: 1.5; }
+.mentor-tags { display: flex; gap: 6px; flex-wrap: wrap; justify-content: center; margin-top: 10px; }
+
+/* CHAT SIMULATION */
+.chat-box {
+    background: var(--card); border: 1px solid var(--card-border);
+    border-radius: 18px; padding: 20px; min-height: 350px;
+    max-height: 500px; overflow-y: auto; margin: 20px 0;
+}
+.chat-msg {
+    display: flex; gap: 10px; margin: 12px 0; animation: fadeIn 0.3s ease;
+    align-items: flex-start;
+}
+.chat-msg.you { flex-direction: row-reverse; }
+.chat-bubble {
+    max-width: 75%; padding: 12px 16px; border-radius: 16px;
+    line-height: 1.5; font-size: 0.95em;
+}
+.chat-msg.them .chat-bubble {
+    background: rgba(168,85,247,0.15); border-bottom-left-radius: 4px;
+    color: var(--text);
+}
+.chat-msg.you .chat-bubble {
+    background: rgba(77,163,255,0.15); border-bottom-right-radius: 4px;
+    color: var(--text);
+}
+.chat-avatar {
+    width: 35px; height: 35px; border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.2em; flex-shrink: 0;
+}
+.chat-time { font-size: 0.7em; color: var(--muted); margin-top: 4px; }
+
+.chat-input-area { display: flex; gap: 10px; margin-top: 10px; }
+.chat-input-area input {
+    flex: 1; padding: 14px; border-radius: 25px;
+    border: 1px solid var(--card-border); background: var(--card);
+    color: var(--text); outline: none; font-size: 0.95em;
+}
+.chat-input-area input:focus { border-color: var(--purple); }
+
+.btn {
+    padding: 12px 24px; border: none; border-radius: 25px;
+    cursor: pointer; font-weight: 600; transition: 0.3s; font-size: 0.9em;
+}
+.btn-primary { background: linear-gradient(135deg, var(--purple), var(--pink)); color: white; }
+.btn-primary:hover { transform: translateY(-2px); box-shadow: var(--glow); }
+.btn-outline {
+    background: transparent; border: 1px solid var(--purple);
+    color: var(--purple);
+}
+.btn-outline:hover { background: rgba(168,85,247,0.1); }
+.btn-sm { padding: 6px 14px; font-size: 0.8em; border-radius: 15px; }
+
+/* BUDGET SECTION */
+.budget-card {
+    background: var(--card); border: 1px solid var(--card-border);
+    border-radius: 18px; padding: 20px; margin-bottom: 15px;
+}
+.budget-header { display: flex; justify-content: space-between; align-items: center; }
+.budget-amount { font-size: 2em; font-weight: 700; color: var(--green); }
+.budget-bar {
+    height: 12px; background: rgba(255,255,255,0.1); border-radius: 6px;
+    margin: 10px 0; overflow: hidden;
+}
+.budget-fill {
+    height: 100%; border-radius: 6px; transition: width 0.5s ease;
+}
+
+.back-btn {
+    display: inline-flex; align-items: center; gap: 8px;
+    padding: 10px 20px; background: var(--card); border: 1px solid var(--card-border);
+    border-radius: 25px; color: var(--text); cursor: pointer;
+    margin-bottom: 20px; transition: 0.3s; font-size: 0.9em; text-decoration: none;
+}
+.back-btn:hover { border-color: var(--purple); }
+
+@media (max-width: 768px) {
+    .mentor-grid { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+<body>
+
+<div class="container">
+    <button class="back-btn" onclick="window.location.href='index.html'">← Back to SheGuide</button>
+
+    <div class="header">
+        <div class="header-icon">💬</div>
+        <h1>Community & Mentorship Hub</h1>
+        <p class="subtitle">Connect • Learn • Grow Together</p>
+    </div>
+
+    <!-- NAV TABS -->
+    <div class="nav-tabs">
+        <button class="nav-tab active" onclick="switchTab('community')">💬 Community</button>
+        <button class="nav-tab" onclick="switchTab('mentorship')">👩‍💼 Mentorship</button>
+        <button class="nav-tab" onclick="switchTab('chat')">💭 Talk to Someone</button>
+        <button class="nav-tab" onclick="switchTab('budget')">💰 Budget Planner</button>
+    </div>
+
+    <!-- COMMUNITY SECTION -->
+    <div class="section active" id="section-community">
+        <div id="communityPosts"></div>
+    </div>
+
+    <!-- MENTORSHIP SECTION -->
+    <div class="section" id="section-mentorship">
+        <h2 style="margin-bottom:20px;">👩‍💼 Find Your Mentor</h2>
+        <div class="mentor-grid" id="mentorGrid"></div>
+    </div>
+
+    <!-- CHAT SECTION -->
+    <div class="section" id="section-chat">
+        <h2 style="margin-bottom:15px;">💭 Talk to Someone Who Understands</h2>
+        <p style="color:var(--muted);margin-bottom:15px;">Simulated peer support • You are not alone</p>
+        <div class="chat-box" id="chatBox">
+            <div class="chat-msg them">
+                <div class="chat-avatar" style="background:rgba(168,85,247,0.2);">🌸</div>
+                <div>
+                    <div class="chat-bubble">Hey sis! 💕 I'm here to listen. What's on your mind today?</div>
+                    <div class="chat-time">Just now</div>
+                </div>
+            </div>
+        </div>
+        <div class="chat-input-area">
+            <input type="text" id="chatInput" placeholder="Share what you're feeling..." onkeydown="if(event.key==='Enter')sendChat()">
+            <button class="btn btn-primary" onclick="sendChat()">Send 💕</button>
+        </div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px;">
+            <button class="btn btn-sm btn-outline" onclick="quickChat('career')">💼 Career stress</button>
+            <button class="btn btn-sm btn-outline" onclick="quickChat('relationship')">💔 Relationship</button>
+            <button class="btn btn-sm btn-outline" onclick="quickChat('confidence')">✨ Confidence</button>
+            <button class="btn btn-sm btn-outline" onclick="quickChat('family')">👨‍👩‍👧 Family pressure</button>
+        </div>
+    </div>
+
+    <!-- BUDGET SECTION -->
+    <div class="section" id="section-budget">
+        <h2 style="margin-bottom:20px;">💰 Simple Budget Planner</h2>
+        
+        <div class="budget-card">
+            <div class="budget-header">
+                <span style="font-weight:700;">Monthly Overview</span>
+                <span class="budget-amount" id="totalBudget">$0.00</span>
+            </div>
+            <div class="budget-bar"><div class="budget-fill" id="budgetBar" style="width:0%; background:var(--green);"></div></div>
+            <p style="color:var(--muted);font-size:0.85em;" id="budgetStatus">Set your income to get started</p>
+        </div>
+
+        <div class="budget-card">
+            <h3 style="margin-bottom:15px;">📊 Budget Categories</h3>
+            <div id="budgetCategories"></div>
+            <button class="btn btn-primary" onclick="addCategory()" style="margin-top:15px;">+ Add Category</button>
+        </div>
+
+        <div class="budget-card">
+            <h3 style="margin-bottom:15px;">💡 Financial Tips for Women</h3>
+            <div id="financialTips"></div>
+        </div>
+    </div>
+
+</div>
+
+<script src="community.js"></script>
+</body>
+</html>

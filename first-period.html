@@ -1,0 +1,675 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SheGuide 🌸 - Your First Period Guide</title>
+<style>
+:root {
+    --bg: #0f0f1a;
+    --card: rgba(255,255,255,0.06);
+    --card-border: rgba(255,255,255,0.08);
+    --text: #f5f5f7;
+    --muted: #b8b8c7;
+    --purple: #a855f7;
+    --pink: #ff4fd8;
+    --soft-pink: #ffb3d9;
+    --blue: #4da3ff;
+    --green: #2ed573;
+    --gold: #ffd166;
+    --peach: #ff6b6b;
+    --glow: 0 0 25px rgba(255,79,216,0.3);
+}
+
+* { margin:0; padding:0; box-sizing:border-box; font-family: 'Segoe UI', sans-serif; }
+
+body {
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+    overflow-x: hidden;
+}
+
+body::before, body::after {
+    content:"";
+    position: fixed; width: 300px; height: 300px;
+    filter: blur(100px); z-index: -1;
+    animation: floatBg 12s infinite alternate ease-in-out;
+}
+body::before { background: radial-gradient(circle, var(--pink), transparent 70%); top:5%; left:5%; }
+body::after { background: radial-gradient(circle, var(--soft-pink), transparent 70%); bottom:5%; right:5%; }
+
+@keyframes floatBg {
+    from { transform: translateY(0) scale(1); }
+    to { transform: translateY(-60px) scale(1.2); }
+}
+
+.container { max-width: 850px; margin: auto; padding: 20px; }
+
+/* HERO */
+.hero {
+    text-align: center;
+    padding: 30px 20px;
+    position: relative;
+}
+
+.hero-icon {
+    font-size: 5em;
+    animation: gentleFloat 3s ease-in-out infinite;
+    display: inline-block;
+}
+
+@keyframes gentleFloat {
+    0%,100% { transform: translateY(0) rotate(0deg); }
+    25% { transform: translateY(-15px) rotate(-5deg); }
+    75% { transform: translateY(-5px) rotate(5deg); }
+}
+
+.hero h1 {
+    font-size: 2.5em;
+    font-weight: 800;
+    background: linear-gradient(90deg, var(--pink), var(--soft-pink), var(--purple));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    margin: 15px 0;
+}
+
+.hero-subtitle {
+    font-size: 1.2em;
+    color: var(--muted);
+    max-width: 600px;
+    margin: 0 auto;
+    line-height: 1.6;
+}
+
+/* CONFETTI HEARTS */
+.hearts-container {
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    pointer-events: none;
+    z-index: 0;
+}
+
+.heart {
+    position: absolute;
+    font-size: 1.5em;
+    animation: fallHeart linear infinite;
+    opacity: 0.3;
+}
+
+@keyframes fallHeart {
+    0% { transform: translateY(-100px) rotate(0deg); opacity: 0.5; }
+    100% { transform: translateY(110vh) rotate(360deg); opacity: 0; }
+}
+
+/* SECTION STYLES */
+.section {
+    position: relative;
+    z-index: 1;
+    margin: 25px 0;
+}
+
+.section-card {
+    background: var(--card);
+    border: 1px solid var(--card-border);
+    border-radius: 22px;
+    padding: 30px;
+    backdrop-filter: blur(10px);
+    transition: 0.3s;
+}
+
+.section-card:hover {
+    border-color: var(--pink);
+    box-shadow: var(--glow);
+}
+
+.section-title {
+    font-size: 1.5em;
+    font-weight: 700;
+    margin-bottom: 20px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.section-icon {
+    font-size: 1.5em;
+}
+
+/* WHAT'S HAPPENING */
+.info-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 15px;
+    margin: 20px 0;
+}
+
+.info-card {
+    background: rgba(255,79,216,0.05);
+    border: 1px solid rgba(255,79,216,0.15);
+    border-radius: 16px;
+    padding: 20px;
+    text-align: center;
+    transition: 0.3s;
+}
+
+.info-card:hover {
+    background: rgba(255,79,216,0.1);
+    transform: translateY(-3px);
+}
+
+.info-icon { font-size: 2.5em; margin-bottom: 10px; }
+.info-title { font-weight: 700; color: var(--soft-pink); margin-bottom: 8px; }
+.info-text { font-size: 0.9em; color: var(--muted); line-height: 1.5; }
+
+/* STEP BY STEP */
+.steps-list {
+    list-style: none;
+    padding: 0;
+}
+
+.step-item {
+    display: flex;
+    gap: 16px;
+    align-items: flex-start;
+    padding: 16px;
+    margin: 10px 0;
+    background: var(--card);
+    border-radius: 14px;
+    border-left: 4px solid var(--pink);
+    transition: 0.3s;
+}
+
+.step-item:hover {
+    background: rgba(255,79,216,0.08);
+    border-left-color: var(--soft-pink);
+}
+
+.step-num {
+    background: linear-gradient(135deg, var(--pink), var(--soft-pink));
+    color: white;
+    min-width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+    font-size: 1em;
+    flex-shrink: 0;
+}
+
+.step-content h4 {
+    color: var(--text);
+    margin-bottom: 4px;
+}
+
+.step-content p {
+    color: var(--muted);
+    font-size: 0.9em;
+    line-height: 1.5;
+}
+
+/* MYTH BUSTER */
+.myth-card {
+    background: rgba(255,107,107,0.05);
+    border: 1px solid rgba(255,107,107,0.2);
+    border-radius: 16px;
+    padding: 20px;
+    margin: 15px 0;
+    display: flex;
+    gap: 15px;
+    align-items: flex-start;
+}
+
+.myth-icon {
+    font-size: 2em;
+    flex-shrink: 0;
+}
+
+.myth-false { color: var(--peach); font-weight: 700; }
+.myth-true { color: var(--green); }
+
+/* TIPS */
+.tips-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 12px;
+}
+
+.tip-card {
+    background: rgba(46,213,115,0.05);
+    border: 1px solid rgba(46,213,115,0.15);
+    border-radius: 14px;
+    padding: 18px;
+    text-align: center;
+}
+
+.tip-icon { font-size: 2em; margin-bottom: 8px; }
+.tip-title { font-weight: 700; color: var(--green); margin-bottom: 6px; font-size: 0.95em; }
+.tip-text { font-size: 0.85em; color: var(--muted); line-height: 1.4; }
+
+/* LETTER */
+.letter-card {
+    background: linear-gradient(135deg, rgba(255,79,216,0.08), rgba(168,85,247,0.08));
+    border: 2px solid var(--pink);
+    border-radius: 22px;
+    padding: 35px;
+    text-align: center;
+    position: relative;
+}
+
+.letter-card::before {
+    content: '"';
+    position: absolute;
+    top: 10px;
+    left: 20px;
+    font-size: 6em;
+    color: rgba(255,79,216,0.2);
+    font-family: Georgia, serif;
+    line-height: 1;
+}
+
+.letter-text {
+    font-size: 1.1em;
+    line-height: 1.8;
+    color: var(--text);
+    font-style: italic;
+    position: relative;
+    z-index: 1;
+}
+
+.letter-signature {
+    margin-top: 20px;
+    color: var(--pink);
+    font-weight: 700;
+    font-size: 1.1em;
+}
+
+/* EMERGENCY NOTE */
+.emergency-note {
+    background: rgba(255,107,107,0.1);
+    border: 2px solid var(--peach);
+    border-radius: 16px;
+    padding: 20px;
+    text-align: center;
+    margin: 20px 0;
+}
+
+.emergency-note h3 { color: var(--peach); margin-bottom: 8px; }
+
+/* BUTTONS */
+.btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 12px 24px;
+    border: none;
+    border-radius: 25px;
+    cursor: pointer;
+    font-weight: 600;
+    transition: 0.3s;
+    font-size: 0.95em;
+    text-decoration: none;
+}
+
+.btn-primary {
+    background: linear-gradient(135deg, var(--pink), var(--purple));
+    color: white;
+}
+
+.btn-primary:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 10px 25px rgba(255,79,216,0.3);
+}
+
+.btn-outline {
+    background: transparent;
+    border: 1px solid var(--pink);
+    color: var(--pink);
+}
+
+.btn-outline:hover {
+    background: rgba(255,79,216,0.1);
+}
+
+.back-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 20px;
+    background: var(--card);
+    border: 1px solid var(--card-border);
+    border-radius: 25px;
+    color: var(--text);
+    cursor: pointer;
+    margin-bottom: 25px;
+    transition: 0.3s;
+    font-size: 0.9em;
+    text-decoration: none;
+}
+
+.back-btn:hover { border-color: var(--purple); }
+
+.offline-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: rgba(46,213,115,0.15);
+    border: 1px solid var(--green);
+    padding: 8px 16px;
+    border-radius: 20px;
+    color: var(--green);
+    font-weight: 600;
+    font-size: 0.85em;
+    margin: 10px 0;
+}
+
+@media (max-width: 600px) {
+    .hero h1 { font-size: 1.8em; }
+    .section-card { padding: 20px; }
+    .info-grid { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+<body>
+
+<!-- Floating Hearts -->
+<div class="hearts-container" id="heartsContainer"></div>
+
+<div class="container">
+    <a href="index.html" class="back-btn">← Back to SheGuide</a>
+
+    <!-- HERO -->
+    <div class="hero">
+        <div class="hero-icon">🌸</div>
+        <h1>Your First Period</h1>
+        <p class="hero-subtitle">
+            Everything you need to know, in one safe place.<br>
+            You've got this. We've got you. 💕
+        </p>
+        <div class="offline-badge">📡 Works Offline • Always Available</div>
+    </div>
+
+    <!-- A LETTER TO YOU -->
+    <div class="section">
+        <div class="letter-card">
+            <p class="letter-text">
+                Dear amazing girl,<br><br>
+                Welcome to one of the most natural, beautiful milestones in your life. Getting your first period might feel confusing, scary, or even exciting — and ALL of those feelings are completely normal.<br><br>
+                Here's the truth: Your period is not something to be ashamed of. It's not "dirty" or "gross." It's your body doing exactly what it's meant to do. It means your body is healthy, growing, and capable of amazing things.<br><br>
+                You are still YOU. You can still run, swim, dance, laugh, and live your life exactly as before. This is just a new chapter, and like every chapter before it, you will handle it with grace and strength.<br><br>
+                We've put together everything you need to know — from what's happening inside your body to exactly what to do. You're not alone in this. Generations of women before you have walked this path, and now it's your turn to carry that power forward.<br><br>
+                Welcome to the sisterhood. 💕
+            </p>
+            <p class="letter-signature">— With love, SheGuide 🌸</p>
+        </div>
+    </div>
+
+    <!-- WHAT'S HAPPENING IN YOUR BODY -->
+    <div class="section">
+        <div class="section-card">
+            <div class="section-title">
+                <span class="section-icon">🧠</span>
+                What's Happening in Your Body?
+            </div>
+            <p style="color:var(--muted);margin-bottom:20px;line-height:1.6;">
+                Your body is going through something called <strong>puberty</strong>. It's completely natural and happens to every girl. Here's what's going on:
+            </p>
+            <div class="info-grid">
+                <div class="info-card">
+                    <div class="info-icon">🧬</div>
+                    <div class="info-title">Hormones</div>
+                    <div class="info-text">Your brain sends signals to your ovaries to produce hormones called estrogen and progesterone. These hormones tell your body it's time to start periods.</div>
+                </div>
+                <div class="info-card">
+                    <div class="info-icon">🏠</div>
+                    <div class="info-title">Your Uterus</div>
+                    <div class="info-text">Each month, your uterus builds a soft lining of blood and tissue, like a cozy nest. If no baby grows, your body sheds this lining — that's your period.</div>
+                </div>
+                <div class="info-card">
+                    <div class="info-icon">📅</div>
+                    <div class="info-title">The Cycle</div>
+                    <div class="info-text">A full cycle is usually 21-35 days. Your period (bleeding) lasts 3-7 days. In the first year or two, it might be irregular — that's totally normal!</div>
+                </div>
+                <div class="info-card">
+                    <div class="info-icon">🩸</div>
+                    <div class="info-title">The Blood</div>
+                    <div class="info-text">It's not just blood — it's a mix of blood, tissue, and mucus. It might be bright red, dark brown, or even have small clots. All of this is NORMAL.</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- WHAT TO DO RIGHT NOW -->
+    <div class="section">
+        <div class="section-card">
+            <div class="section-title">
+                <span class="section-icon">✅</span>
+                What To Do — Step by Step
+            </div>
+            <ol class="steps-list">
+                <li class="step-item">
+                    <span class="step-num">1</span>
+                    <div class="step-content">
+                        <h4>Stay Calm — You're Okay! 💕</h4>
+                        <p>Take a deep breath. This is completely normal and happens to every single woman. You haven't done anything wrong. Your body is working perfectly.</p>
+                    </div>
+                </li>
+                <li class="step-item">
+                    <span class="step-num">2</span>
+                    <div class="step-content">
+                        <h4>Tell Someone You Trust</h4>
+                        <p>Tell your mom, older sister, aunt, grandmother, or a trusted teacher. They've been through this too! If you don't have someone at home, go to the school nurse or a female teacher you trust.</p>
+                    </div>
+                </li>
+                <li class="step-item">
+                    <span class="step-num">3</span>
+                    <div class="step-content">
+                        <h4>Get Protection (Pads or Tampons)</h4>
+                        <p><strong>Pads:</strong> Stick to your underwear. Best for beginners. Change every 4-6 hours.<br>
+                        <strong>Tampons:</strong> Inserted inside. Good for sports/swimming. Change every 4-8 hours.<br>
+                        <strong>Period underwear:</strong> Special absorbent underwear. Reusable and eco-friendly.<br>
+                        <strong>Menstrual cups:</strong> Reusable silicone cup. For later when you're more comfortable.</p>
+                    </div>
+                </li>
+                <li class="step-item">
+                    <span class="step-num">4</span>
+                    <div class="step-content">
+                        <h4>Track Your Period</h4>
+                        <p>Mark the date on a calendar or use a period tracking app. This helps you know when to expect your next period and notice if anything is unusual.</p>
+                    </div>
+                </li>
+                <li class="step-item">
+                    <span class="step-num">5</span>
+                    <div class="step-content">
+                        <h4>Prepare a Period Kit</h4>
+                        <p>Keep a small bag in your school bag with: 2-3 pads/tampons, spare underwear, wet wipes, and a small plastic bag for used products. Also pack pain relievers if your doctor approves.</p>
+                    </div>
+                </li>
+                <li class="step-item">
+                    <span class="step-num">6</span>
+                    <div class="step-content">
+                        <h4>Take Care of Your Body</h4>
+                        <p>Drink lots of water. Eat iron-rich foods (spinach, beans, meat). Rest when you're tired. A warm water bottle or heating pad on your tummy helps with cramps. Gentle exercise like walking can also help.</p>
+                    </div>
+                </li>
+                <li class="step-item">
+                    <span class="step-num">7</span>
+                    <div class="step-content">
+                        <h4>Be Kind to Yourself</h4>
+                        <p>Your emotions might feel like a rollercoaster — that's the hormones! Cry if you need to. Rest if you're tired. Eat chocolate if it makes you feel better. This is YOUR time to be gentle with yourself.</p>
+                    </div>
+                </li>
+            </ol>
+        </div>
+    </div>
+
+    <!-- MYTH BUSTER -->
+    <div class="section">
+        <div class="section-card">
+            <div class="section-title">
+                <span class="section-icon">💥</span>
+                Myth Buster — Let's Clear Things Up!
+            </div>
+            
+            <div class="myth-card">
+                <div class="myth-icon">❌</div>
+                <div>
+                    <p class="myth-false">MYTH: You can't exercise or swim during your period.</p>
+                    <p class="myth-true">✅ TRUTH: You absolutely CAN! Exercise actually helps with cramps. Use a tampon or menstrual cup for swimming.</p>
+                </div>
+            </div>
+
+            <div class="myth-card">
+                <div class="myth-icon">❌</div>
+                <div>
+                    <p class="myth-false">MYTH: Period blood is dirty or impure.</p>
+                    <p class="myth-true">✅ TRUTH: Period blood is just the lining of your uterus. It's as clean as blood from a nosebleed. There's nothing "dirty" about it.</p>
+                </div>
+            </div>
+
+            <div class="myth-card">
+                <div class="myth-icon">❌</div>
+                <div>
+                    <p class="myth-false">MYTH: You can't get pregnant during your period.</p>
+                    <p class="myth-true">✅ TRUTH: Yes, you CAN get pregnant during your period. It's less likely but possible. Always use protection.</p>
+                </div>
+            </div>
+
+            <div class="myth-card">
+                <div class="myth-icon">❌</div>
+                <div>
+                    <p class="myth-false">MYTH: Everyone's period is exactly 28 days.</p>
+                    <p class="myth-true">✅ TRUTH: Cycles vary from 21-35 days. Irregular periods are especially common in the first 1-2 years.</p>
+                </div>
+            </div>
+
+            <div class="myth-card">
+                <div class="myth-icon">❌</div>
+                <div>
+                    <p class="myth-false">MYTH: You lose a LOT of blood.</p>
+                    <p class="myth-true">✅ TRUTH: It looks like a lot, but it's usually only 2-4 tablespoons total over your whole period!</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- PAIN MANAGEMENT -->
+    <div class="section">
+        <div class="section-card">
+            <div class="section-title">
+                <span class="section-icon">💊</span>
+                Dealing with Cramps & Pain
+            </div>
+            <div class="tips-grid">
+                <div class="tip-card">
+                    <div class="tip-icon">🔥</div>
+                    <div class="tip-title">Heat Therapy</div>
+                    <div class="tip-text">A hot water bottle or heating pad on your lower belly works wonders. A warm bath helps too!</div>
+                </div>
+                <div class="tip-card">
+                    <div class="tip-icon">🚶</div>
+                    <div class="tip-title">Gentle Movement</div>
+                    <div class="tip-text">Walking, stretching, or yoga can reduce cramps. Lying in fetal position helps relieve pressure.</div>
+                </div>
+                <div class="tip-card">
+                    <div class="tip-icon">💧</div>
+                    <div class="tip-title">Stay Hydrated</div>
+                    <div class="tip-text">Drink warm water or herbal tea (chamomile, ginger). Avoid too much caffeine.</div>
+                </div>
+                <div class="tip-card">
+                    <div class="tip-icon">💊</div>
+                    <div class="tip-title">Pain Relief</div>
+                    <div class="tip-text">Ibuprofen or paracetamol can help. Always ask an adult and follow dosage instructions.</div>
+                </div>
+                <div class="tip-card">
+                    <div class="tip-icon">🍌</div>
+                    <div class="tip-title">Eat Right</div>
+                    <div class="tip-text">Bananas, nuts, dark chocolate, and leafy greens help. Avoid too much salt and sugar.</div>
+                </div>
+                <div class="tip-card">
+                    <div class="tip-icon">😴</div>
+                    <div class="tip-title">Rest Up</div>
+                    <div class="tip-text">Your body is working hard. Get extra sleep. It's okay to take it easy during your period.</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- WHEN TO SEE A DOCTOR -->
+    <div class="section">
+        <div class="emergency-note">
+            <h3>🏥 When to Talk to a Doctor</h3>
+            <p style="color:var(--muted);line-height:1.6;">
+                See a doctor or clinic if:<br>
+                • Your period lasts more than 7 days<br>
+                • You soak through a pad/tampon every 1-2 hours<br>
+                • You have severe pain that stops you from daily activities<br>
+                • Your period hasn't started by age 15<br>
+                • You have bleeding between periods (after they become regular)<br>
+                • You feel dizzy, extremely tired, or short of breath during your period
+            </p>
+        </div>
+    </div>
+
+    <!-- MOTIVATIONAL CLOSING -->
+    <div class="section">
+        <div class="section-card" style="text-align:center;">
+            <div style="font-size:4em;margin-bottom:15px;">👑</div>
+            <h3 style="font-size:1.5em;color:var(--pink);margin-bottom:15px;">You Are Powerful</h3>
+            <p style="color:var(--muted);line-height:1.8;max-width:600px;margin:0 auto;">
+                Your period is not a weakness — it's a sign that your body can create life. That's incredible power.<br><br>
+                Never let anyone make you feel ashamed of something so natural and beautiful. You are joining millions of women around the world who go through this every month and STILL run companies, win medals, create art, raise families, and change the world.<br><br>
+                This is your superpower. Wear it with pride. 💪🌸
+            </p>
+            <br>
+            <a href="emergency.html" class="btn btn-primary">🆘 Emergency Contacts</a>
+            <a href="medical.html" class="btn btn-outline" style="margin-left:10px;">🏥 Medical Guidance</a>
+        </div>
+    </div>
+
+    <div style="text-align:center;padding:30px;color:var(--muted);font-size:0.85em;">
+        🌸 SheGuide — You've got this, and we've got you.
+    </div>
+
+</div>
+
+<!-- Floating Hearts Script -->
+<script>
+// Create floating hearts
+function createHearts() {
+    const container = document.getElementById('heartsContainer');
+    const hearts = ['🌸', '💕', '💖', '✨', '🦋', '💗', '🌺', '💝'];
+    
+    setInterval(() => {
+        const heart = document.createElement('span');
+        heart.className = 'heart';
+        heart.textContent = hearts[Math.floor(Math.random() * hearts.length)];
+        heart.style.left = Math.random() * 100 + '%';
+        heart.style.animationDuration = (Math.random() * 5 + 5) + 's';
+        heart.style.fontSize = (Math.random() * 1.5 + 1) + 'em';
+        container.appendChild(heart);
+        
+        setTimeout(() => heart.remove(), 10000);
+    }, 800);
+}
+
+// ESC quick exit
+document.addEventListener('keydown', function(e) {
+    if (e.key === 'Escape') {
+        window.location.replace('https://weather.com');
+    }
+});
+
+// Cache for offline
+window.addEventListener('load', () => {
+    createHearts();
+    console.log('🌸 First Period Guide Ready — Offline Available');
+});
+</script>
+
+</body>
+</html>

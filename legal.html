@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SheGuide ⚖️ - Legal Guidance</title>
+
+<style>
+:root {
+    --bg: #0f0f1a;
+    --card: rgba(255,255,255,0.06);
+    --card-border: rgba(255,255,255,0.08);
+    --text: #f5f5f7;
+    --muted: #b8b8c7;
+    --purple: #a855f7;
+    --pink: #ff4fd8;
+    --blue: #4da3ff;
+    --gold: #ffd166;
+    --glow: 0 0 25px rgba(168,85,247,0.3);
+}
+
+* { margin:0; padding:0; box-sizing:border-box; font-family: 'Segoe UI', sans-serif; }
+
+body {
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+    overflow-x: hidden;
+}
+
+body::before, body::after {
+    content:"";
+    position: fixed;
+    width: 300px; height: 300px;
+    background: radial-gradient(circle, var(--purple), transparent 70%);
+    filter: blur(90px);
+    animation: floatBg 12s infinite alternate ease-in-out;
+    z-index: -1;
+}
+body::after {
+    background: radial-gradient(circle, var(--pink), transparent 70%);
+    right:0; bottom:0;
+}
+
+@keyframes floatBg {
+    from { transform: translateY(0px) scale(1); }
+    to { transform: translateY(-80px) scale(1.2); }
+}
+
+.container { max-width: 900px; margin: auto; padding: 20px; }
+
+.header { text-align: center; margin-bottom: 25px; }
+.logo-icon {
+    font-size: 3.5em;
+    filter: drop-shadow(0 0 10px var(--purple));
+}
+h1 {
+    font-size: 2.3em; font-weight: 600;
+    background: linear-gradient(90deg, var(--purple), var(--pink), var(--blue));
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+.location-badge {
+    display:inline-flex; align-items:center; gap:8px;
+    margin-top:10px; padding:8px 16px;
+    border-radius:20px; background: var(--card);
+    border: 1px solid var(--card-border); color: var(--muted);
+}
+.pulse {
+    width: 8px; height: 8px; background: #4CAF50;
+    border-radius: 50%; animation: pulseAnim 2s infinite;
+}
+@keyframes pulseAnim {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.5; transform: scale(1.8); }
+}
+
+.categories-grid {
+    display:grid;
+    grid-template-columns: repeat(auto-fit, minmax(140px,1fr));
+    gap:12px; margin:25px 0;
+}
+.category-card {
+    background: var(--card); border: 1px solid var(--card-border);
+    padding:15px; border-radius:16px; text-align:center;
+    cursor:pointer; transition:0.3s; backdrop-filter: blur(10px);
+}
+.category-card:hover {
+    transform: translateY(-5px); box-shadow: var(--glow); border-color: var(--purple);
+}
+.category-card.selected {
+    border-color: var(--purple); box-shadow: var(--glow);
+    background: rgba(168,85,247,0.15);
+}
+.category-icon { font-size:2em; margin-bottom:8px; }
+.category-title { color: var(--text); font-weight:600; }
+
+.chat-container {
+    background: var(--card); border:1px solid var(--card-border);
+    border-radius:18px; padding:18px; min-height:320px;
+    max-height:420px; overflow-y:auto; backdrop-filter: blur(12px);
+}
+.message { margin:12px 0; animation: fadeIn 0.3s ease; }
+@keyframes fadeIn {
+    from {opacity:0; transform:translateY(10px);}
+    to {opacity:1; transform:translateY(0);}
+}
+.ai-message {
+    background: rgba(168,85,247,0.12); border-left: 3px solid var(--purple);
+    padding:14px; border-radius:12px; color: var(--text);
+    max-width: 85%; line-height: 1.6;
+}
+.user-message {
+    background: rgba(77,163,255,0.12); border-right: 3px solid var(--blue);
+    padding:14px; border-radius:12px; margin-left:auto;
+    max-width: 85%; line-height: 1.6;
+}
+.law-reference {
+    background: rgba(255,209,102,0.1); border-left: 3px solid var(--gold);
+    padding: 12px; margin: 10px 0; border-radius: 8px;
+}
+.hotline-number { font-size: 1.3em; font-weight: bold; color: #ff5252; }
+.emergency-alert {
+    background: rgba(255,0,0,0.2); border: 2px solid #ff5252;
+    padding: 15px; border-radius: 12px; margin: 10px 0;
+    animation: emergencyPulse 1s infinite;
+}
+@keyframes emergencyPulse {
+    0%, 100% { box-shadow: 0 0 10px rgba(255,0,0,0.3); }
+    50% { box-shadow: 0 0 30px rgba(255,0,0,0.6); }
+}
+
+textarea {
+    width:100%; margin-top:15px; padding:14px;
+    border-radius:14px; border:1px solid var(--card-border);
+    background: rgba(255,255,255,0.04); color: var(--text);
+    outline:none; resize:vertical; min-height: 80px; font-size: 15px;
+}
+textarea:focus { border-color: var(--purple); box-shadow: var(--glow); }
+
+.btn-group { display:flex; gap:10px; margin-top:12px; flex-wrap:wrap; }
+.btn {
+    padding:12px 18px; border:none; border-radius:14px;
+    cursor:pointer; font-weight:600; transition:0.3s; font-size: 14px;
+}
+.btn-primary {
+    background: linear-gradient(90deg, var(--purple), var(--pink)); color:white;
+}
+.btn-primary:hover { transform: translateY(-3px); box-shadow: var(--glow); }
+.btn-gold {
+    background: linear-gradient(90deg, var(--gold), #ffb703); color:#111;
+}
+.btn-gold:hover { transform: translateY(-3px); }
+
+.safety-exit {
+    position: fixed; top: 20px; right: 20px;
+    background: var(--card); border: 1px solid var(--card-border);
+    padding: 10px 18px; border-radius: 20px; cursor: pointer;
+    z-index: 1000; font-weight: 600; font-size: 0.85em;
+    color: var(--text); transition: 0.3s;
+}
+.safety-exit:hover { border-color: #ff5252; background: rgba(255,0,0,0.1); }
+
+.disclaimer {
+    margin-top:20px; font-size:0.8em; color: var(--muted); text-align:center;
+}
+
+@media (max-width: 768px) {
+    .categories-grid { grid-template-columns: repeat(2, 1fr); }
+    h1 { font-size: 1.6em; }
+}
+</style>
+</head>
+<body>
+
+<div class="safety-exit" onclick="quickExit()" title="Quick Exit - Press ESC">🚨 Quick Exit</div>
+
+<div class="container">
+    <div class="header">
+        <div class="logo-icon">⚖️</div>
+        <h1>SheGuide Legal AI</h1>
+        <div class="location-badge" id="locationBadge">
+            <div class="pulse"></div>
+            <span>📍 Detecting location...</span>
+        </div>
+    </div>
+
+    <div class="categories-grid" id="categoriesGrid">
+        <div class="category-card" onclick="selectCategory('Domestic Violence')">
+            <div class="category-icon">🏠</div>
+            <div class="category-title">Domestic Violence</div>
+        </div>
+        <div class="category-card" onclick="selectCategory('Workplace Rights')">
+            <div class="category-icon">💼</div>
+            <div class="category-title">Workplace Rights</div>
+        </div>
+        <div class="category-card" onclick="selectCategory('Harassment')">
+            <div class="category-icon">🛡️</div>
+            <div class="category-title">Harassment</div>
+        </div>
+        <div class="category-card" onclick="selectCategory('Family Law')">
+            <div class="category-icon">👨‍👩‍👧</div>
+            <div class="category-title">Family Law</div>
+        </div>
+        <div class="category-card" onclick="selectCategory('Property Disputes')">
+            <div class="category-icon">🏡</div>
+            <div class="category-title">Property</div>
+        </div>
+        <div class="category-card" onclick="selectCategory('Accidents & Insurance')">
+            <div class="category-icon">🚗</div>
+            <div class="category-title">Accidents</div>
+        </div>
+    </div>
+
+    <div class="chat-container" id="chatContainer">
+        <div class="message">
+            <div class="ai-message">
+                <strong>⚖️ SheGuide Legal AI</strong><br><br>
+                I provide legal information based on your country's laws.<br><br>
+                <strong>I can help with:</strong><br>
+                • Understanding your legal rights<br>
+                • Steps to take in your situation<br>
+                • Relevant laws and protections<br>
+                • Emergency contacts and hotlines<br><br>
+                <em>Describe your situation below...</em><br><br>
+                <strong>🔒 Private • Secure • Anonymous</strong>
+            </div>
+        </div>
+    </div>
+
+    <textarea id="userInput" placeholder="Describe your legal situation... (e.g., 'I am being harassed at work' or 'Someone hit my car and is demanding money')" rows="3"></textarea>
+
+    <div class="btn-group">
+        <button class="btn btn-primary" onclick="getLegalAdvice()">⚖️ Get Guidance</button>
+        <button class="btn btn-gold" id="downloadBtn" onclick="downloadLegalBrief()" style="display:none;">📄 Download Brief</button>
+    </div>
+
+    <div class="disclaimer">
+        ⚠️ Educational information only — not legal advice. Consult a qualified lawyer.
+    </div>
+</div>
+
+<script src="legal.js"></script>
+</body>
+</html>
